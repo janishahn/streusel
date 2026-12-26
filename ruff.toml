@@ -1,0 +1,8 @@
+target-version = "py312"
+line-length = 110
+
+[lint]
+select = ["E9", "F", "B", "PGH004", "PLR0912"]
+
+[lint.pylint]
+max-branches = 25

@@ -1,0 +1,17 @@
+{
+  "env": { "node": true },
+  "rules": { "no-undef": "error", "complexity": ["error", { "max": 25 }] },
+  "overrides": [
+    {
+      "files": ["**/*.test.mjs", "**/*.integration.mjs"],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          { "property": "skip" },
+          { "property": "only" },
+          { "property": "todo" }
+        ]
+      }
+    }
+  ]
+}
