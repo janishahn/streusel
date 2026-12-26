@@ -1,4 +1,4 @@
-# Ghostfader
+# Pattern Studio
 
 An offline music production toolkit for coding agents. Write an editable JavaScript score,
 design instruments in Csound, then render individual stems, a stereo mix and a 24-bit WAV
