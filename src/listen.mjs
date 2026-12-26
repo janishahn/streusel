@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const [file, start = '0'] = process.argv.slice(2);
 if (!file) throw new Error('usage: npm run --silent listen -- <audio file> [start seconds]');
 
-const dir = mkdtempSync(join(tmpdir(), 'strudel-'));
+const dir = mkdtempSync(join(tmpdir(), 'streusel-'));
 try {
   // A seekable output lets FFmpeg finalize the WAV length. 15 s fits the 1 MiB tool limit.
   const path = join(dir, 'clip.wav');

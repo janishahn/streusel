@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install native tools in the user data directory on Ubuntu 24.04 x86-64.
 set -euo pipefail
-home=${XDG_DATA_HOME:-$HOME/.local/share}/strudel-studio
+home=${XDG_DATA_HOME:-$HOME/.local/share}/streusel
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$home"/{usr/bin,sfz}
@@ -34,7 +34,7 @@ if $room; then
   LD_LIBRARY_PATH="$home/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}" \
     "$home/usr/bin/faust" -I "$home/usr/share/faust" -a "$home/usr/share/faust/sndfile.cpp" \
     src/room.dsp -o "$tmp/room.cpp"
-  g++ -DFILE_MODE=INPUT_OUTPUT_FILE -O3 -I"$home/usr/include" "$tmp/room.cpp" -l:libsndfile.so.1 -o "$home/usr/bin/studio-room"
+  g++ -DFILE_MODE=INPUT_OUTPUT_FILE -O3 -I"$home/usr/include" "$tmp/room.cpp" -l:libsndfile.so.1 -o "$home/usr/bin/streusel-room"
 fi
 if $samples && [[ ! -x "$home/usr/bin/sfizz_render" ]] && ! command -v sfizz_render >/dev/null; then
   git clone --filter=blob:none --no-checkout https://github.com/sfztools/sfizz.git "$tmp/sfizz"

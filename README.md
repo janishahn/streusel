@@ -1,4 +1,4 @@
-# Pattern Studio
+# Streusel
 
 An offline music production toolkit for coding agents. Write an editable JavaScript score,
 design instruments in Csound, then render individual stems, a stereo mix and a 24-bit WAV
@@ -27,7 +27,7 @@ demonstrates the format. A full render replaces that song's outputs. Use
 For another score file, pass its path instead of the name.
 
 The installer uses Csound on PATH or installs it under
-`$XDG_DATA_HOME/strudel-studio` (default `~/.local/share/strudel-studio`). Setup and the
+`$XDG_DATA_HOME/streusel` (default `~/.local/share/streusel`). Setup and the
 first uv run need internet access. On other platforms, provide Csound on PATH. The automated
 checks run on Ubuntu. Only run trusted scores and instruments. Scores execute as local code.
 

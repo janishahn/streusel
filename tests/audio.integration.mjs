@@ -14,7 +14,7 @@ import session from '../examples/minimal.mjs';
 const sampled = process.env.TEST_SFZ === '1';
 
 test('held E2 stays in tune and repeated keys sustain', t => {
-  const dir = mkdtempSync(join(tmpdir(), 'studio-notes-'));
+  const dir = mkdtempSync(join(tmpdir(), 'streusel-notes-'));
   t.after(() => rmSync(dir, { recursive: true }));
   const parts = {
     bass: { instrument: 'bass', pattern: note(40), peak: -12 },
@@ -55,7 +55,7 @@ test('held E2 stays in tune and repeated keys sustain', t => {
 
 for (const mode of sampled ? ['synth', 'sampled'] : ['synth']) {
   test(mode + ' renders repeatable stems and a 24-bit master at the requested level', t => {
-    const cwd = mkdtempSync(join(tmpdir(), 'studio-render-'));
+    const cwd = mkdtempSync(join(tmpdir(), 'streusel-render-'));
     t.after(() => rmSync(cwd, { recursive: true, force: true }));
     symlinkSync(resolve('node_modules'), join(cwd, 'node_modules'), 'dir');
     execFileSync(process.execPath, [resolve('src/new.mjs'), 'demo'], { cwd });
@@ -97,7 +97,7 @@ for (const mode of sampled ? ['synth', 'sampled'] : ['synth']) {
 }
 
 test('a project can supply its own synth and automate gain without overwriting a full mix', t => {
-  const cwd = mkdtempSync(join(tmpdir(), 'studio-custom-'));
+  const cwd = mkdtempSync(join(tmpdir(), 'streusel-custom-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   symlinkSync(resolve('node_modules'), join(cwd, 'node_modules'), 'dir');
   execFileSync(process.execPath, [resolve('src/new.mjs'), 'demo'], { cwd });

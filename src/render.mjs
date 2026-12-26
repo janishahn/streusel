@@ -41,7 +41,7 @@ for (const part of Object.values(session.parts)) {
 }
 const name = basename(file) === 'song.mjs' ? basename(dirname(file)) : basename(file, '.mjs');
 const dir = resolve('renders', name + (session.sampled ? '-sampled' : '') + (session === full ? '' : '-preview'));
-const tmp = mkdtempSync(join(tmpdir(), 'studio-'));
+const tmp = mkdtempSync(join(tmpdir(), 'streusel-'));
 try {
   const json = JSON.stringify(session, null, 2);
   writeFileSync(join(tmp, 'score.json'), json);

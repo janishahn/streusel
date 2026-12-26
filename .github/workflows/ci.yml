@@ -1,4 +1,4 @@
-name: Studio checks
+name: Streusel checks
 on:
   workflow_dispatch:
   pull_request:

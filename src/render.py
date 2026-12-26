@@ -20,7 +20,7 @@ from scipy.io import wavfile
 from mixing import RATE, level, lowpass, shape, mix_bus
 
 
-HOME = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "strudel-studio"
+HOME = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "streusel"
 BANKS = {
     "keys": "jlearman.jRhodes3d/jRhodes3d-mono.sfz",
     "brass": "MTG.SoloSax/MTG Solo Saxophones/MTG Tenor Sax (NL).sfz",
@@ -37,7 +37,7 @@ def run(tool, *args):
     elif path := shutil.which(tool):
         exe = Path(path)
     else:
-        option = {"sfizz_render": " -- --samples", "studio-room": " -- --room"}.get(tool, "")
+        option = {"sfizz_render": " -- --samples", "streusel-room": " -- --room"}.get(tool, "")
         raise FileNotFoundError(f"{tool} missing. Run npm run setup{option}")
     result = subprocess.run([exe, *args], env=env, check=False, capture_output=True, text=True)
     if result.returncode:
@@ -159,7 +159,7 @@ def mix(parts, out, temp, frames, sampled, bus=None):
         send += x * p.get("send", 0)
     if send.any():
         sf.write(temp / "send.wav", send, RATE, subtype="FLOAT")
-        run("studio-room", temp / "send.wav", temp / "room.wav")
+        run("streusel-room", temp / "send.wav", temp / "room.wav")
         room, _ = sf.read(temp / "room.wav", dtype="float32")
         wavfile.write(out / "room.wav", RATE, room)
         total += room

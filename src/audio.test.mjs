@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { measure } from './measure.mjs';
 
 function fixture(t, signal) {
-  const dir = mkdtempSync(join(tmpdir(), 'studio-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'streusel-test-'));
   t.after(() => rmSync(dir, { recursive: true }));
   const path = join(dir, 'input.wav');
   execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', signal, '-c:a', 'pcm_s16le', path]);
