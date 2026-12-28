@@ -11,12 +11,21 @@ for the score format.
    Use deterministic synthesis or documented recordings. Avoid unseeded randomness.
 3. Render a short passage with `npm run render -- name --cycles 4`. Check the groove,
    pitches, balance and space between parts. Revise the score or sounds and render again.
-4. Run `npm run render -- name` and `npm run analyze -- renders/name/master.wav`.
-   Check the individual stems if needed. Listen to transitions and the loudest section.
-   Report actual listening separately from measurement. If the harness cannot accept audio,
-   disclose that limitation.
+4. Run `npm run render -- name` and `npm run analyze -- renders/name/master.wav` to check
+   for technical issues. Check individual stems if needed, and listen to transitions and
+   the loudest section. If the harness cannot accept audio, say so—never present
+   measurements as listening.
 5. Give the user the master and the editable project path. Keep previous versions if
    requested. A render replaces the outputs for that name.
+
+# Talking about the music
+
+Keep replies short and conversational so it is easy to go back and forth. Describe the
+music and what changed in plain, intuitive terms—how it feels and what the listener will
+hear—rather than engineering numbers (LUFS, dB, Hz, ratios) or synth internals unless
+the user asks for them. Use natural musical terms (e.g., punch, sub weight, resonance,
+groove, breakdown, tension) and weave brief, plain-English context in so the user picks
+up useful vocabulary as you collaborate.
 
 For agents with audio input, `npm run --silent listen -- renders/name/master.wav 30`
 prints base64 WAV for up to 15 seconds of mono audio starting at 30 seconds. In Codex
